@@ -34,7 +34,7 @@ input,textarea{width:100%;padding:13px;border:1px solid #d4c9b1;background:#fffd
 form button{margin-top:16px;width:100%}.guest-list{max-width:580px;margin:25px auto 0;text-align:left}.guest{padding:14px 0;border-bottom:1px solid #ded4c0}.guest strong{color:var(--green)}.guest p{margin:6px 0;line-height:1.5}
 footer{padding:35px 20px;text-align:center;background:var(--deep);color:#e9dfc8;line-height:1.8}
 .music{position:fixed;right:16px;bottom:16px;z-index:5;border-radius:30px;box-shadow:0 3px 15px #0002}
-.note{font:12px Arial,sans-serif;color:#7b786d;line-height:1.6;margin-top:18px}
+.note{font:12px Arial,sans-serif;color:#7b786d;line-height:1.6;margin-top:18px}.guest-status{font:13px Arial,sans-serif;line-height:1.5;margin:14px auto;color:#536258;text-align:center}
 @media(max-width:480px){.cover-inner{padding:35px 18px}.hero{padding-top:60px}}
 </style>
 </head>
@@ -82,8 +82,9 @@ footer{padding:35px 20px;text-align:center;background:var(--deep);color:#e9dfc8;
       <label for="guestMessage">Ucapan / Doa</label><textarea id="guestMessage" required maxlength="500" placeholder="Tuliskan ucapan atau doa Natal..."></textarea>
       <button class="btn" type="submit">Kirim Ucapan</button>
     </form>
+    <div class="guest-status" id="guestStatus" role="status" aria-live="polite">Memuat ucapan Natal...</div>
     <div class="guest-list" id="guestList"></div>
-    <p class="note">Catatan: versi awal ini menyimpan ucapan hanya pada perangkat/browser yang digunakan. Agar ucapan semua tamu terkumpul dan terlihat oleh semua orang, perlu dihubungkan ke layanan database online.</p>
+    <p class="note">Ucapan yang dikirim akan tersimpan secara online dan dapat dibaca oleh tamu lainnya.</p>
   </div></section>
   <footer>
     <div class="eyebrow">Sampai berjumpa</div>
@@ -93,6 +94,7 @@ footer{padding:35px 20px;text-align:center;background:var(--deep);color:#e9dfc8;
 </main>
 <audio id="bgMusic" loop></audio>
 <button class="btn music outline" id="musicBtn" style="display:none">♫ Musik</button>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const params = new URLSearchParams(location.search);
 const recipient = params.get('to') || 'Bapak/Ibu/Saudara/i';
@@ -128,23 +130,116 @@ if (EVENT_DATE) {
   };
   tick(); setInterval(tick,60000);
 }
-const form=document.getElementById('guestForm'), list=document.getElementById('guestList');
-function renderGuests(){
-  const guests=JSON.parse(localStorage.getItem('natalGuests')||'[]');
-  list.innerHTML='';
-  guests.slice().reverse().forEach(g=>{
-    const article=document.createElement('article'); article.className='guest';
-    const strong=document.createElement('strong'); strong.textContent=g.name;
-    const p=document.createElement('p'); p.textContent=g.message;
-    article.append(strong,p); list.append(article);
+// KONFIGURASI SUPABASE
+// Ganti nilai SUPABASE_PUBLISHABLE_KEY dengan Publishable Key milik project Anda.
+// Gunakan hanya Publishable Key (awalan sb_publishable_). JANGAN gunakan Secret Key.
+const SUPABASE_URL = 'https://jhypqqttosneilltelrm.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'TEMPEL_PUBLISHABLE_KEY_ANDA_DI_SINI';
+
+const form = document.getElementById('guestForm');
+const list = document.getElementById('guestList');
+const statusEl = document.getElementById('guestStatus');
+const submitButton = form.querySelector('button[type="submit"]');
+
+let supabaseClient = null;
+
+function setGuestStatus(message, isError=false) {
+  statusEl.textContent = message;
+  statusEl.style.color = isError ? '#a33b2f' : '#536258';
+}
+
+function renderGuests(guests) {
+  list.replaceChildren();
+
+  if (!guests || guests.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'note';
+    empty.textContent = 'Belum ada ucapan. Jadilah yang pertama mengirim ucapan Natal!';
+    list.append(empty);
+    return;
+  }
+
+  guests.forEach(g => {
+    const article = document.createElement('article');
+    article.className = 'guest';
+
+    const strong = document.createElement('strong');
+    strong.textContent = g.nama || 'Tamu';
+    const p = document.createElement('p');
+    p.textContent = g.ucapan || '';
+
+    article.append(strong, p);
+    list.append(article);
   });
 }
-form.addEventListener('submit',e=>{
+
+async function loadGuests() {
+  if (!supabaseClient) {
+    setGuestStatus('Buku tamu belum tersambung. Publishable Key perlu diisi pada file website.', true);
+    return;
+  }
+
+  setGuestStatus('Memuat ucapan Natal...');
+  const { data, error } = await supabaseClient
+    .from('ucapan_natal')
+    .select('id, nama, ucapan, created_at')
+    .order('created_at', { ascending: false })
+    .limit(100);
+
+  if (error) {
+    console.error('Gagal memuat ucapan:', error);
+    setGuestStatus('Ucapan belum dapat dimuat. Silakan coba muat ulang halaman.', true);
+    return;
+  }
+
+  renderGuests(data);
+  setGuestStatus(data.length ? `${data.length} ucapan terbaru ditampilkan.` : 'Belum ada ucapan yang masuk.');
+}
+
+if (window.supabase && SUPABASE_PUBLISHABLE_KEY !== 'TEMPEL_PUBLISHABLE_KEY_ANDA_DI_SINI') {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+} else {
+  setGuestStatus('Buku tamu menunggu Publishable Key Supabase.', true);
+}
+
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const guests=JSON.parse(localStorage.getItem('natalGuests')||'[]');
-  guests.push({name:document.getElementById('guestName').value.trim(),message:document.getElementById('guestMessage').value.trim()});
-  localStorage.setItem('natalGuests',JSON.stringify(guests)); form.reset(); renderGuests();
+
+  if (!supabaseClient) {
+    setGuestStatus('Buku tamu belum tersambung. Publishable Key perlu dipasang terlebih dahulu.', true);
+    return;
+  }
+
+  const nama = document.getElementById('guestName').value.trim();
+  const ucapan = document.getElementById('guestMessage').value.trim();
+
+  if (!nama || !ucapan) {
+    setGuestStatus('Nama dan ucapan perlu diisi.', true);
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'Mengirim...';
+  setGuestStatus('Sedang mengirim ucapan...');
+
+  const { error } = await supabaseClient
+    .from('ucapan_natal')
+    .insert([{ nama, ucapan }]);
+
+  submitButton.disabled = false;
+  submitButton.textContent = 'Kirim Ucapan';
+
+  if (error) {
+    console.error('Gagal mengirim ucapan:', error);
+    setGuestStatus('Ucapan belum berhasil dikirim. Silakan coba lagi.', true);
+    return;
+  }
+
+  form.reset();
+  setGuestStatus('Terima kasih! Ucapan Natal Anda berhasil dikirim.');
+  await loadGuests();
 });
-renderGuests();
+
+loadGuests();
 </script>
 </body></html>
