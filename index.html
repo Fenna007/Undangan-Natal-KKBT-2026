@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b30">
+<title>Undangan Perayaan Natal</title>
+<style>
+:root{--green:#173b30;--deep:#10291f;--gold:#d8bd7a;--cream:#fbf6eb;--ink:#29352e}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input,textarea{font:inherit}
+.cover{min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px 20px;color:#fff;background:linear-gradient(145deg,rgba(10,35,25,.91),rgba(23,59,48,.82)),radial-gradient(circle at 50% 10%,#a98b4c,transparent 38%),var(--green);position:relative;overflow:hidden}
+.cover:before,.cover:after{content:"✦";position:absolute;color:#d8bd7a66;font-size:180px}.cover:before{top:2%;left:-35px}.cover:after{bottom:0;right:-30px}
+.cover-inner{max-width:620px;position:relative;z-index:1;border:1px solid #d8bd7a88;padding:44px 25px;width:min(100%,560px)}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(42px,9vw,72px);font-weight:400;line-height:1.03;margin:18px 0;color:#fff}
+.cover p{line-height:1.7;color:#f5ecd9}
+.recipient{font-size:23px;color:var(--gold);margin:12px 0 26px}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:var(--deep);padding:13px 23px;text-decoration:none;cursor:pointer;letter-spacing:.04em}
+.btn.outline{background:transparent;color:var(--gold)}
+main{display:none}.hero{padding:78px 22px 58px;text-align:center;background:var(--green);color:#fff}
+.hero h2{font-size:clamp(36px,7vw,58px);font-weight:400;margin:14px 0;color:var(--gold)}
+.hero p{max-width:650px;margin:12px auto;line-height:1.8;color:#f4eddf}
+section{padding:55px 22px;text-align:center}.wrap{max-width:760px;margin:auto}
+h3{font-weight:400;font-size:32px;color:var(--green);margin:0 0 20px}
+.rule{width:70px;height:1px;background:var(--gold);margin:20px auto}
+.scripture{font-size:22px;line-height:1.7;color:var(--green);font-style:italic}
+.details{background:#f2ead9}.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:28px 0}
+.detail{padding:22px 12px;border:1px solid #d9c99f;background:#fffaf1}.detail small{display:block;text-transform:uppercase;letter-spacing:.15em;color:#8b7441;font:10px Arial,sans-serif;margin-bottom:10px}.detail strong{font-size:18px;font-weight:400;color:var(--green)}
+#countdown{font:14px Arial,sans-serif;letter-spacing:.08em;color:var(--green);margin-top:22px}
+form{max-width:580px;margin:24px auto 0;text-align:left}label{display:block;font:12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 7px;color:#536258}
+input,textarea{width:100%;padding:13px;border:1px solid #d4c9b1;background:#fffdf8;color:var(--ink);border-radius:0}textarea{min-height:100px;resize:vertical}
+form button{margin-top:16px;width:100%}.guest-list{max-width:580px;margin:25px auto 0;text-align:left}.guest{padding:14px 0;border-bottom:1px solid #ded4c0}.guest strong{color:var(--green)}.guest p{margin:6px 0;line-height:1.5}
+footer{padding:35px 20px;text-align:center;background:var(--deep);color:#e9dfc8;line-height:1.8}
+.music{position:fixed;right:16px;bottom:16px;z-index:5;border-radius:30px;box-shadow:0 3px 15px #0002}
+.note{font:12px Arial,sans-serif;color:#7b786d;line-height:1.6;margin-top:18px}
+@media(max-width:480px){.cover-inner{padding:35px 18px}.hero{padding-top:60px}}
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+  <div class="cover-inner">
+    <div class="eyebrow">Panitia Natal 2026 KKBT</div>
+    <h1>Undangan<br>Perayaan Natal</h1>
+    <p>Dengan kasih Kristus, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan merayakan sukacita Natal bersama.</p>
+    <div class="eyebrow">Kepada Yth.</div>
+    <div class="recipient" id="coverRecipient">Bapak/Ibu/Saudara/i</div>
+    <button class="btn" id="openInvite">Buka Undangan</button>
+  </div>
+</div>
+<main id="content">
+  <header class="hero">
+    <div class="eyebrow">Kerukunan Keluarga Besar Tewasen</div>
+    <h2>Selamat Natal</h2>
+    <p>Kiranya kasih dan damai sejahtera Kristus memenuhi hati, keluarga, dan persekutuan kita.</p>
+    <div class="rule"></div>
+    <div class="eyebrow">Kepada Yth.</div>
+    <div class="recipient" id="heroRecipient">Bapak/Ibu/Saudara/i</div>
+  </header>
+  <section><div class="wrap">
+    <h3>“Terang di Tengah Kegelapan”</h3><div class="rule"></div>
+    <p class="scripture">“Terang itu bercahaya di dalam kegelapan dan kegelapan itu tidak menguasainya.”</p>
+    <p>— Yohanes 1:5</p>
+    <p>Dengan penuh sukacita, Panitia Natal 2026 KKBT mengundang Bapak/Ibu/Saudara/i untuk merayakan Natal bersama keluarga besar Kerukunan Keluarga Besar Tewasen. Mari menyambut terang Kristus yang bercahaya di tengah kegelapan.</p>
+  </div></section>
+  <section class="details"><div class="wrap">
+    <h3>Waktu & Tempat</h3><div class="rule"></div>
+    <div class="detail-grid">
+      <div class="detail"><small>Hari / Tanggal</small><strong>Senin, 7 Desember 2026</strong></div>
+      <div class="detail"><small>Waktu</small><strong>16.00 WIT</strong></div>
+      <div class="detail"><small>Tempat</small><strong>GBGP Bait-El Abepura</strong></div>
+    </div>
+    <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener">Lihat Lokasi di Google Maps</a>
+    <div id="countdown">Hitung mundur acara akan ditampilkan setelah tanggal ditentukan.</div>
+  </div></section>
+  <section><div class="wrap">
+    <h3>Berikan Ucapan & Doa</h3><div class="rule"></div>
+    <p>Silakan tinggalkan ucapan dan doa Natal untuk menjadi sukacita bersama.</p>
+    <form id="guestForm">
+      <label for="guestName">Nama</label><input id="guestName" required maxlength="80" placeholder="Nama Anda">
+      <label for="guestMessage">Ucapan / Doa</label><textarea id="guestMessage" required maxlength="500" placeholder="Tuliskan ucapan atau doa Natal..."></textarea>
+      <button class="btn" type="submit">Kirim Ucapan</button>
+    </form>
+    <div class="guest-list" id="guestList"></div>
+    <p class="note">Catatan: versi awal ini menyimpan ucapan hanya pada perangkat/browser yang digunakan. Agar ucapan semua tamu terkumpul dan terlihat oleh semua orang, perlu dihubungkan ke layanan database online.</p>
+  </div></section>
+  <footer>
+    <div class="eyebrow">Sampai berjumpa</div>
+    <h3 style="color:#d8bd7a;margin:12px 0">Tuhan memberkati</h3>
+    <div>Panitia Natal 2026 KKBT</div>
+  </footer>
+</main>
+<audio id="bgMusic" loop></audio>
+<button class="btn music outline" id="musicBtn" style="display:none">♫ Musik</button>
+<script>
+const params = new URLSearchParams(location.search);
+const recipient = params.get('to') || 'Bapak/Ibu/Saudara/i';
+document.getElementById('coverRecipient').textContent = recipient;
+document.getElementById('heroRecipient').textContent = recipient;
+
+// ISI BAGIAN KONFIGURASI INI SETELAH DETAIL ACARA SUDAH ADA.
+const EVENT_DATE = '2026-12-07T16:00:00+09:00';
+const MAPS_URL = 'https://www.google.com/maps/dir/?api=1&destination=GBGP%20Bait-El%20Abepura%2C%20Abepura%2C%20Jayapura%2C%20Papua&destination_place_id=ChIJ7RhUFpz1bGgRSTnGlNqguoU';
+const MUSIC_URL = '';  // Tambahkan URL MP3 yang Anda miliki/berhak gunakan
+
+document.getElementById('mapLink').href = MAPS_URL || 'https://maps.google.com/';
+const audio = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+if (MUSIC_URL) { audio.src = MUSIC_URL; musicBtn.style.display='block'; }
+musicBtn.addEventListener('click', async () => {
+  if (audio.paused) { try { await audio.play(); musicBtn.textContent='♫ Matikan Musik'; } catch(e) {} }
+  else { audio.pause(); musicBtn.textContent='♫ Musik'; }
+});
+document.getElementById('openInvite').addEventListener('click', async () => {
+  document.getElementById('cover').style.display='none';
+  document.getElementById('content').style.display='block';
+  if (MUSIC_URL) { try { await audio.play(); musicBtn.textContent='♫ Matikan Musik'; } catch(e) {} }
+});
+if (EVENT_DATE) {
+  const target = new Date(EVENT_DATE).getTime();
+  const el = document.getElementById('countdown');
+  const tick = () => {
+    const diff=target-Date.now();
+    if(diff<=0){el.textContent='Hari yang dinantikan telah tiba!';return}
+    const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000);
+    el.textContent=`Menuju perayaan: ${d} hari · ${h} jam · ${m} menit`;
+  };
+  tick(); setInterval(tick,60000);
+}
+const form=document.getElementById('guestForm'), list=document.getElementById('guestList');
+function renderGuests(){
+  const guests=JSON.parse(localStorage.getItem('natalGuests')||'[]');
+  list.innerHTML='';
+  guests.slice().reverse().forEach(g=>{
+    const article=document.createElement('article'); article.className='guest';
+    const strong=document.createElement('strong'); strong.textContent=g.name;
+    const p=document.createElement('p'); p.textContent=g.message;
+    article.append(strong,p); list.append(article);
+  });
+}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const guests=JSON.parse(localStorage.getItem('natalGuests')||'[]');
+  guests.push({name:document.getElementById('guestName').value.trim(),message:document.getElementById('guestMessage').value.trim()});
+  localStorage.setItem('natalGuests',JSON.stringify(guests)); form.reset(); renderGuests();
+});
+renderGuests();
+</script>
+</body></html>
